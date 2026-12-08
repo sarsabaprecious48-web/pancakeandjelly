@@ -1,0 +1,446 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>SDIHS Website</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 5px;
+}
+
+/* HEADER */
+header, footer {
+    background: red;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+
+/* TOP NAVIGATION */
+.topnav {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    background-color: white;
+    display: flex;
+    overflow: visible;
+}
+
+.topnav li {
+    float: none;
+}
+
+.topnav li a,
+.dropbtn {
+    display: block;
+    color: pink;
+    text-align: center;
+    padding: 14px 16px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.topnav li a:hover,
+.dropdown:hover .dropbtn {
+    background-color: purple;
+}
+
+/* DROPDOWN */
+.dropdown {
+    position: relative;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: blue;
+    min-width: 160px;
+    z-index: 1000;
+}
+
+/* TERM 2 AND ABOUT */
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+.dropdown-content a {
+    color: red;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    text-align: left;
+}
+
+.dropdown-content a:hover {
+    background-color: lightblue;
+}
+
+/* TERM 1 CLICK DROPDOWN */
+.term1-dropdown {
+    position: relative;
+}
+
+.term1-dropdown summary {
+    list-style: none;
+    cursor: pointer;
+}
+
+.term1-dropdown summary::-webkit-details-marker {
+    display: none;
+}
+
+.term1-dropdown summary:hover {
+    background-color: purple;
+}
+
+.term1-dropdown .term1-content {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: white;
+    min-width: 250px;
+    padding: 10px;
+    z-index: 1000;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.2);
+}
+
+.term1-dropdown:not([open]) .term1-content {
+    display: none;
+}
+
+.term1-content img {
+    display: block;
+    width: 220px;
+    max-width: 100%;
+    height: auto;
+    margin: 10px auto;
+    border-radius: 8px;
+}
+
+/* CONTAINER */
+.container {
+    display: flex;
+    min-height: 450px;
+}
+
+/* SIDEBAR */
+nav.sidebar {
+    width: 150px;
+    flex-shrink: 0;
+    background: #e6e6e6;
+    padding: 20px;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+}
+
+nav.sidebar ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    background-color: #e6e6e6;
+}
+
+nav.sidebar li {
+    float: none;
+    margin-bottom: 12px;
+}
+
+nav.sidebar a {
+    display: block;
+    text-decoration: none;
+    color: #003366;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 10px;
+}
+
+nav.sidebar a:hover {
+    background-color: lightblue;
+}
+
+/* MAIN CONTENT */
+main#content {
+    flex: 1;
+    min-width: 0;
+    padding: 20px;
+    background: #FF1493;
+    overflow-y: auto;
+}
+
+/* HIDE CONTENT SECTIONS INITIALLY */
+.content-section {
+    display: none;
+}
+
+/* SHOW ONLY SELECTED SECTION */
+.content-section:target {
+    display: block;
+}
+
+/* HIDE WELCOME WHEN A SECTION IS SELECTED */
+main#content:has(.content-section:target) .welcome {
+    display: none;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+}
+
+/* MOBILE SCREEN */
+@media screen and (max-width: 500px) {
+
+    nav.sidebar {
+        width: 130px;
+        padding: 8px;
+    }
+
+    nav.sidebar a {
+        font-size: 12px;
+        padding: 8px 4px;
+    }
+
+    main#content {
+        padding: 12px;
+        font-size: 12px;
+    }
+
+    .topnav li a,
+    .topnav .dropbtn {
+        padding: 12px 8px;
+        font-size: 12px;
+    }
+
+    .term1-dropdown .term1-content {
+        min-width: 200px;
+    }
+
+    .term1-content img {
+        width: 180px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+
+    <img src="IMG_20261112_093816.jpg"
+    style="width:700px; max-width:100%; height:100px;">
+
+    <h2>SDIHS</h2>
+
+    <h4>Santo Domingo Integrated High School</h4>
+
+    <p>Batang Santo</p>
+
+</header>
+
+<!-- TOP NAVIGATION -->
+<ul class="topnav">
+
+    <!-- HOME -->
+    <li>
+        <a href="https://depedsantarosa.ph/">Home</a>
+    </li>
+
+    <!-- TERM 1 DROPDOWN -->
+    <li class="dropdown">
+
+        <details class="term1-dropdown">
+
+            <summary class="dropbtn">
+                Term 1
+            </summary>
+
+            <div class="term1-content">
+
+                <img src=" IMG_20261208_202235.jpg"
+                alt="Term 1 Picture 1">
+
+                <img src=" IMG_20261208_202250.jpg"
+                alt="Term 1 Picture 2">
+
+            </div>
+
+        </details>
+
+    </li>
+
+    <!-- TERM 2 DROPDOWN -->
+    <li class="dropdown">
+
+        <a href="#" class="dropbtn">
+            Term 2
+        </a>
+
+        <div class="dropdown-content">
+
+            <a href="Activity 1.html">Activity 1</a>
+
+            <a href="Activity 2.html">Activity 2</a>
+
+            <a href="Activity 3.html">Activity 3</a>
+
+            <a href="Activity 4.html">Activity 4</a>
+
+            <a href="Activity 5.html">Activity 5</a>
+
+            <a href="Activity 6.html">Activity 6</a>
+
+            <a href="Activity 7.html">Activity 7</a>
+
+            <a href="Activity 8.html">Activity 8</a>
+
+            <a href="Activity 9.html">Activity 9</a>
+
+            <a href="Activity 10.html">Activity 10</a>
+
+        </div>
+
+    </li>
+
+    <!-- TERM 3 -->
+    <li>
+        <a href="#">Term 3</a>
+    </li>
+
+    <!-- ABOUT DROPDOWN -->
+    <li class="dropdown">
+
+        <a href="#" class="dropbtn">
+            About
+        </a>
+
+        <div class="dropdown-content">
+
+            <a href="https://www.facebook.com/preciouskate.sarsaba">
+                About Me
+            </a>
+
+        </div>
+
+    </li>
+
+</ul>
+
+<!-- SIDEBAR AND CONTENT -->
+<div class="container">
+
+    <!-- SIDEBAR -->
+    <nav class="sidebar">
+
+        <ul>
+
+            <li>
+                <a href="#mission">
+                    Mission
+                </a>
+            </li>
+
+            <li>
+                <a href="#vision">
+                    Vision
+                </a>
+            </li>
+
+            <li>
+                <a href="#corevalues">
+                    Core Values
+                </a>
+            </li>
+
+            <li>
+                <a href="#philosophy">
+                    Philosophy
+                </a>
+            </li>
+
+        </ul>
+
+    </nav>
+
+    <!-- PINK CONTENT BOX -->
+    <main id="content">
+
+        <!-- WELCOME PAGE -->
+        <div class="welcome">
+
+            <h2>Welcome SDIHS!</h2>
+
+            <p>Batang Santo likas na mabait, matalino, at aktibo!</p>
+
+            <p>School for talented students.</p>
+
+            <p>10- Makiling</p>
+
+        </div>
+
+        <!-- MISSION -->
+        <section id="mission" class="content-section">
+
+            <h2>School Profile</h2>
+
+            <h3>Mission</h3>
+
+            <p>To protect and promote the right of every Filipino to quality, equitable, culture-based, and complete basic education.</p>
+
+        </section>
+
+        <!-- VISION -->
+        <section id="vision" class="content-section">
+
+            <h2>Vision</h2>
+
+            <p>We dream of Filipinos who passionately love their country and whose values and competencies enable them to realize their full potential and contribute meaningfully to building the nation. As a learner-centered public institution, the Department of Education continuously improves itself to better serve its stakeholders.</p>
+
+        </section>
+
+        <!-- CORE VALUES -->
+        <section id="corevalues" class="content-section">
+
+            <h2>Core Values</h2>
+
+            <p>MAKA-DIYOS</p>
+
+            <p>MAKA-TAO</p>
+
+            <p>MAKA-KALIKASAN</p>
+
+            <p>MAKA-BANSA</p>
+
+        </section>
+
+        <!-- PHILOSOPHY -->
+        <section id="philosophy" class="content-section">
+
+            <h2>Philosophy</h2>
+
+            <p>Education is a right of every Filipino.</p>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+
+    <p>&copy; SDIHS-Grade 10 Makiling</p>
+
+</footer>
+
+</body>
+</html>
